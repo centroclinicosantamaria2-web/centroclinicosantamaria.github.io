@@ -1,0 +1,576 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#1D9E75;--green-light:#E1F5EE;--green-dark:#085041;--sidebar:220px}
+.app{display:flex;min-height:780px;background:var(--color-background-tertiary);font-family:var(--font-sans)}
+.sidebar{width:var(--sidebar);background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;flex-shrink:0}
+.logo-area{padding:16px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:10px}
+.logo-icon{width:34px;height:34px;border-radius:9px;background:#1D9E75;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-text{font-size:13px;font-weight:500;color:var(--color-text-primary);line-height:1.25}
+.logo-sub{font-size:11px;color:var(--color-text-secondary)}
+.nav{flex:1;padding:10px 8px;overflow-y:auto}
+.nav-group{font-size:10px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:.08em;text-transform:uppercase;padding:10px 8px 4px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--color-text-secondary);transition:all .12s;margin-bottom:1px}
+.nav-item:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.nav-item.active{background:#E1F5EE;color:#085041;font-weight:500}
+.nav-item i{font-size:16px;width:17px;flex-shrink:0}
+.nav-badge{margin-left:auto;background:#E1F5EE;color:#085041;font-size:10px;font-weight:500;padding:1px 7px;border-radius:20px}
+.nav-badge.red{background:#FCEBEB;color:#791F1F}
+.sidebar-footer{padding:10px 8px;border-top:0.5px solid var(--color-border-tertiary)}
+.user-row{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.user-row:hover{background:var(--color-background-secondary)}
+.avatar{width:30px;height:30px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#085041;flex-shrink:0}
+.user-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.user-role{font-size:11px;color:var(--color-text-secondary)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:12px 20px;display:flex;align-items:center;gap:12px}
+.topbar-title{font-size:15px;font-weight:500;color:var(--color-text-primary);flex:1}
+.search{display:flex;align-items:center;gap:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:7px 11px;width:210px}
+.search input{background:none;border:none;outline:none;font-size:13px;color:var(--color-text-primary);width:100%}
+.search i{color:var(--color-text-tertiary);font-size:15px;flex-shrink:0}
+.btn-primary{background:#1D9E75;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.btn-primary:hover{background:#0F6E56}
+.btn-ghost{background:none;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;display:flex;align-items:center;gap:5px}
+.btn-ghost:hover{background:var(--color-background-secondary)}
+.content{flex:1;overflow-y:auto;padding:20px}
+.page{display:none}
+.page.active{display:block}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.stat{background:var(--color-background-secondary);border-radius:8px;padding:14px 16px}
+.stat-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.stat-val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.stat-delta{font-size:11px;margin-top:3px;color:var(--color-text-secondary)}
+.stat-delta.up{color:#1D9E75}
+.section-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section-title{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;overflow:hidden;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;padding:9px 14px;text-align:left;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+td{font-size:13px;color:var(--color-text-primary);padding:11px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary);cursor:pointer}
+.tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.tag-green{background:#E1F5EE;color:#085041}
+.tag-amber{background:#FAEEDA;color:#633806}
+.tag-red{background:#FCEBEB;color:#791F1F}
+.tag-gray{background:#F1EFE8;color:#444441}
+.tag-blue{background:#E6F1FB;color:#0C447C}
+.tag-purple{background:#EEEDFE;color:#3C3489}
+.pat-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0}
+.av-teal{background:#E1F5EE;color:#085041}
+.av-purple{background:#EEEDFE;color:#3C3489}
+.av-coral{background:#FAECE7;color:#712B13}
+.av-blue{background:#E6F1FB;color:#0C447C}
+.av-amber{background:#FAEEDA;color:#633806}
+.av-pink{background:#FBEAF0;color:#72243E}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.agenda-item{display:flex;gap:10px;padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);align-items:flex-start}
+.agenda-item:last-child{border-bottom:none}
+.agenda-time{font-size:12px;color:var(--color-text-secondary);min-width:40px;padding-top:1px}
+.dot{width:7px;height:7px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.dot-green{background:#1D9E75}
+.dot-amber{background:#EF9F27}
+.dot-blue{background:#378ADD}
+.dot-red{background:#E24B4A}
+.agenda-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.agenda-detail{font-size:12px;color:var(--color-text-secondary)}
+.act-item{display:flex;gap:10px;padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);align-items:center}
+.act-item:last-child{border-bottom:none}
+.act-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.act-text{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.act-sub{font-size:12px;color:var(--color-text-secondary)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+.form-full{grid-column:1/-1}
+.field-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.field-input{width:100%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--color-text-primary);outline:none}
+.field-input:focus{border-color:#1D9E75}
+textarea.field-input{resize:vertical;min-height:70px;font-family:var(--font-sans)}
+select.field-input{appearance:none;cursor:pointer}
+.hc-section{padding:14px 16px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.hc-section-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.hc-field{margin-bottom:10px}
+.modal-overlay{background:rgba(0,0,0,0.35);display:flex;align-items:flex-start;justify-content:center;padding:20px 0;min-height:500px}
+.modal{background:var(--color-background-primary);border-radius:12px;border:0.5px solid var(--color-border-tertiary);width:580px;max-width:100%;overflow:hidden}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.modal-title{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:18px;line-height:1}
+.modal-foot{padding:12px 18px;border-top:0.5px solid var(--color-border-tertiary);display:flex;justify-content:flex-end;gap:8px}
+.ai-box{background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:8px;padding:10px 12px;margin:0 16px 14px;display:flex;gap:8px;align-items:flex-start}
+.ai-box i{color:#1D9E75;font-size:15px;margin-top:1px;flex-shrink:0}
+.ai-text{font-size:12px;color:#085041;line-height:1.5}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pill{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--color-text-secondary);cursor:pointer}
+.pill:hover{border-color:#1D9E75;color:#085041}
+.pill.selected{background:#E1F5EE;border-color:#1D9E75;color:#085041}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:14px}
+.cal-head{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-align:center;padding:4px 0}
+.cal-day{font-size:12px;text-align:center;padding:6px 4px;border-radius:6px;cursor:pointer;color:var(--color-text-secondary)}
+.cal-day:hover{background:var(--color-background-secondary)}
+.cal-day.today{background:#1D9E75;color:#fff;font-weight:500}
+.cal-day.has-apt{border-bottom:2px solid #1D9E75;color:var(--color-text-primary)}
+.cal-day.other{opacity:.35}
+.rx-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.rx-item:last-child{border-bottom:none}
+.rx-icon{width:32px;height:32px;border-radius:8px;background:#EEEDFE;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rx-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.rx-detail{font-size:12px;color:var(--color-text-secondary)}
+.rx-right{margin-left:auto;text-align:right}
+.pay-row{display:flex;align-items:center;padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);gap:12px}
+.pay-row:last-child{border-bottom:none}
+.pay-name{font-size:13px;font-weight:500;color:var(--color-text-primary);flex:1}
+.pay-amount{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.pay-date{font-size:12px;color:var(--color-text-secondary);min-width:90px;text-align:right}
+.role-selector{display:flex;gap:6px;margin-bottom:16px}
+.role-btn{padding:5px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:none;color:var(--color-text-secondary)}
+.role-btn.active{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.inline-row{display:flex;align-items:center;gap:8px}
+.tab-row{display:flex;gap:0;border-bottom:0.5px solid var(--color-border-tertiary);padding:0 16px;margin-bottom:0}
+.tab{padding:10px 14px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-0.5px}
+.tab.active{color:#1D9E75;border-bottom-color:#1D9E75;font-weight:500}
+.badge-notif{background:#FCEBEB;color:#791F1F;font-size:10px;font-weight:500;padding:1px 6px;border-radius:20px;margin-left:4px}
+</style>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="logo-area">
+      <div class="logo-icon"><i class="ti ti-heartbeat" style="color:#fff;font-size:19px" aria-hidden="true"></i></div>
+      <div><div class="logo-text">Santa María</div><div class="logo-sub">Centro Clínico</div></div>
+    </div>
+    <div class="nav">
+      <div class="nav-group">Principal</div>
+      <div class="nav-item active" onclick="showPage('dashboard',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</div>
+      <div class="nav-item" onclick="showPage('pacientes',this)"><i class="ti ti-users" aria-hidden="true"></i> Pacientes <span class="nav-badge">152</span></div>
+      <div class="nav-item" onclick="showPage('historia',this)"><i class="ti ti-file-medical" aria-hidden="true"></i> Historia clínica</div>
+      <div class="nav-group">Gestión</div>
+      <div class="nav-item" onclick="showPage('agenda',this)"><i class="ti ti-calendar" aria-hidden="true"></i> Agenda <span class="nav-badge">7</span></div>
+      <div class="nav-item" onclick="showPage('recetas',this)"><i class="ti ti-pill" aria-hidden="true"></i> Recetas</div>
+      <div class="nav-item" onclick="showPage('facturacion',this)"><i class="ti ti-receipt" aria-hidden="true"></i> Facturación <span class="nav-badge red">3</span></div>
+      <div class="nav-group">Admin</div>
+      <div class="nav-item" onclick="showPage('usuarios',this)"><i class="ti ti-shield-lock" aria-hidden="true"></i> Usuarios y roles</div>
+      <div class="nav-item" onclick="showPage('reportes',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i> Reportes</div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="role-selector">
+        <button class="role-btn active" onclick="setRole('admin',this)">Admin</button>
+        <button class="role-btn" onclick="setRole('medico',this)">Médico</button>
+        <button class="role-btn" onclick="setRole('recepcion',this)">Recepción</button>
+      </div>
+      <div class="user-row">
+        <div class="avatar" id="user-av">DM</div>
+        <div><div class="user-name" id="user-name">Dr. Mendoza</div><div class="user-role" id="user-role-lbl">Administrador</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="search"><i class="ti ti-search" aria-hidden="true"></i><input placeholder="Buscar paciente, cita..."/></div>
+      <button class="btn-ghost" onclick="showNuevoPaciente()"><i class="ti ti-plus" aria-hidden="true"></i> Paciente</button>
+      <button class="btn-primary" onclick="showNuevaCita()"><i class="ti ti-calendar-plus" aria-hidden="true"></i> Nueva cita</button>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-label"><i class="ti ti-users" style="font-size:13px" aria-hidden="true"></i> Pacientes activos</div><div class="stat-val">152</div><div class="stat-delta up">+14 este mes</div></div>
+          <div class="stat"><div class="stat-label"><i class="ti ti-calendar-check" style="font-size:13px" aria-hidden="true"></i> Citas hoy</div><div class="stat-val">7</div><div class="stat-delta">3 pendientes</div></div>
+          <div class="stat"><div class="stat-label"><i class="ti ti-file-medical" style="font-size:13px" aria-hidden="true"></i> Historias actualizadas</div><div class="stat-val">41</div><div class="stat-delta">Esta semana</div></div>
+          <div class="stat"><div class="stat-label"><i class="ti ti-receipt" style="font-size:13px" aria-hidden="true"></i> Ingresos del mes</div><div class="stat-val">S/ 6,480</div><div class="stat-delta up">+11% vs anterior</div></div>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="section-hd"><div class="section-title">Agenda de hoy — sábado 23 mayo</div></div>
+            <div class="card">
+              <div class="agenda-item"><div class="agenda-time">08:30</div><div class="dot dot-green"></div><div><div class="agenda-name">María Pérez</div><div class="agenda-detail">Cardiología · Control mensual</div></div></div>
+              <div class="agenda-item"><div class="agenda-time">09:15</div><div class="dot dot-blue"></div><div><div class="agenda-name">Roberto Díaz</div><div class="agenda-detail">Medicina general · Primera consulta</div></div></div>
+              <div class="agenda-item"><div class="agenda-time">10:00</div><div class="dot dot-amber"></div><div><div class="agenda-name">Lucía Vargas</div><div class="agenda-detail">Pediatría · Resultado análisis</div></div></div>
+              <div class="agenda-item"><div class="agenda-time">11:30</div><div class="dot dot-green"></div><div><div class="agenda-name">José López</div><div class="agenda-detail">Endocrinología · Seguimiento diabetes</div></div></div>
+              <div class="agenda-item"><div class="agenda-time">15:00</div><div class="dot dot-red"></div><div><div class="agenda-name">Ana Ríos</div><div class="agenda-detail">Ginecología · Urgencia</div></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="section-hd"><div class="section-title">Actividad reciente</div></div>
+            <div class="card">
+              <div class="act-item"><div class="act-icon" style="background:#E1F5EE"><i class="ti ti-file-medical" style="color:#085041;font-size:15px" aria-hidden="true"></i></div><div><div class="act-text">Historia actualizada</div><div class="act-sub">Ana Ríos · hace 18 min</div></div></div>
+              <div class="act-item"><div class="act-icon" style="background:#EEEDFE"><i class="ti ti-pill" style="color:#3C3489;font-size:15px" aria-hidden="true"></i></div><div><div class="act-text">Receta emitida</div><div class="act-sub">José López · hace 45 min</div></div></div>
+              <div class="act-item"><div class="act-icon" style="background:#E6F1FB"><i class="ti ti-user-plus" style="color:#0C447C;font-size:15px" aria-hidden="true"></i></div><div><div class="act-text">Nuevo paciente registrado</div><div class="act-sub">Roberto Díaz · hace 1h</div></div></div>
+              <div class="act-item"><div class="act-icon" style="background:#FAEEDA"><i class="ti ti-receipt" style="color:#633806;font-size:15px" aria-hidden="true"></i></div><div><div class="act-text">Pago registrado · S/ 120</div><div class="act-sub">María Pérez · hace 2h</div></div></div>
+              <div class="act-item"><div class="act-icon" style="background:#FCEBEB"><i class="ti ti-alert-triangle" style="color:#791F1F;font-size:15px" aria-hidden="true"></i></div><div><div class="act-text">Alerta: pago pendiente</div><div class="act-sub">Carlos Mamani · hace 3h</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="section-hd"><div class="section-title">Pacientes recientes</div><button class="btn-ghost" onclick="showPage('pacientes',null)">Ver todos <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Paciente</th><th>Especialidad</th><th>Última consulta</th><th>Estado</th><th>Acción</th></tr></thead>
+            <tbody>
+              <tr onclick="showPage('historia',null)"><td><div style="display:flex;align-items:center;gap:8px"><div class="pat-av av-teal">MP</div>María Pérez</div></td><td>Cardiología</td><td>23 may 2025</td><td><span class="tag tag-green">Activo</span></td><td><button class="btn-ghost" style="padding:4px 10px;font-size:12px" onclick="event.stopPropagation();showPage('historia',null)"><i class="ti ti-file-medical" aria-hidden="true"></i> Historia</button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="pat-av av-purple">JL</div>José López</div></td><td>Endocrinología</td><td>21 may 2025</td><td><span class="tag tag-amber">Seguimiento</span></td><td><button class="btn-ghost" style="padding:4px 10px;font-size:12px" onclick="event.stopPropagation();showPage('historia',null)"><i class="ti ti-file-medical" aria-hidden="true"></i> Historia</button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="pat-av av-coral">AR</div>Ana Ríos</div></td><td>Ginecología</td><td>20 may 2025</td><td><span class="tag tag-red">Urgente</span></td><td><button class="btn-ghost" style="padding:4px 10px;font-size:12px" onclick="event.stopPropagation();showPage('historia',null)"><i class="ti ti-file-medical" aria-hidden="true"></i> Historia</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PACIENTES -->
+      <div class="page" id="page-pacientes">
+        <div class="section-hd" style="margin-bottom:14px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="pill selected">Todos (152)</span>
+            <span class="pill">Activos</span>
+            <span class="pill">Seguimiento</span>
+            <span class="pill">Alta</span>
+            <span class="pill">Urgente</span>
+          </div>
+          <button class="btn-primary" onclick="showNuevoPaciente()"><i class="ti ti-plus" aria-hidden="true"></i> Nuevo paciente</button>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Paciente</th><th>DNI</th><th>Edad</th><th>Especialidad</th><th>Médico</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+              <tr onclick="showPage('historia',null)"><td><div style="display:flex;align-items:center;gap:8px"><div class="pat-av av-teal">MP</div>María Pérez</div></td><td style="color:var(--color-text-secondary)">45821039</td><td>54</td><td>Cardiología</td><td>Dr. Vega</td><td><span class="tag tag-green">Activo</span></td><td><button class="btn-ghost" style="padding:4px 10px;font-size:12px"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+              <tr onclick="showPage('historia',null)"><td><div style="display:flex;align-items:center;gap:8px"><div class="pat-av av-purple">JL</div>José López</div></td><td style="color:var(--color-text-secondary)">31204876</td><td>62</td><td>Endocrinología</td><td>Dr. Mendoza</td><td><span class="tag tag-amber">Seguimiento</span></td><td><button class="btn-ghost" style="padding:4px 10px;font-size:12px"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+              <tr onclick="showPage('historia',null)"><td><div style="display:flex;align-items:center;gap:8px"><div class="pat-av av-coral">AR</div>Ana Ríos</div></td><td style="color:var(--color-text-secondary)">52901123</td><td>38</td><td>Ginecología</td><td>Dra. Castro</td><td><span class="tag tag-red">Urgente</span></td><td><button class="btn-ghost" style="padding:4px 10px;font-size:12px"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="pat-av av-blue">CM</div>Carlos Mamani</div></td><td style="color:var(--color-text-secondary)">28774512</td><td>45</td><td>Traumatología</td><td>Dr. Quispe</td><td><span class="tag tag-gray">Alta</span></td><td><button class="btn-ghost" style="padding:4px 10px;font-size:12px"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="pat-av av-amber">LV</div>Lucía Vargas</div></td><td style="color:var(--color-text-secondary)">61330847</td><td>8</td><td>Pediatría</td><td>Dr. Mendoza</td><td><span class="tag tag-green">Activo</span></td><td><button class="btn-ghost" style="padding:4px 10px;font-size:12px"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="pat-av av-pink">RD</div>Roberto Díaz</div></td><td style="color:var(--color-text-secondary)">70112345</td><td>29</td><td>Medicina general</td><td>Dr. Vega</td><td><span class="tag tag-blue">Nuevo</span></td><td><button class="btn-ghost" style="padding:4px 10px;font-size:12px"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- HISTORIA CLÍNICA -->
+      <div class="page" id="page-historia">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <div class="pat-av av-teal" style="width:38px;height:38px;font-size:13px">MP</div>
+          <div><div style="font-size:15px;font-weight:500;color:var(--color-text-primary)">María Pérez</div><div style="font-size:12px;color:var(--color-text-secondary)">DNI 45821039 · 54 años · Cardiología · Dr. Vega</div></div>
+          <div style="margin-left:auto;display:flex;gap:8px">
+            <button class="btn-ghost"><i class="ti ti-printer" aria-hidden="true"></i> Imprimir</button>
+            <button class="btn-primary" id="save-hc-btn" onclick="saveHC()"><i class="ti ti-device-floppy" aria-hidden="true"></i> Guardar en Drive</button>
+          </div>
+        </div>
+        <div class="tab-row">
+          <div class="tab active" onclick="switchTab(this,'tab-consulta')">Consulta actual</div>
+          <div class="tab" onclick="switchTab(this,'tab-antecedentes')">Antecedentes</div>
+          <div class="tab" onclick="switchTab(this,'tab-evoluciones')">Evoluciones <span class="badge-notif">8</span></div>
+          <div class="tab" onclick="switchTab(this,'tab-examenes')">Exámenes</div>
+        </div>
+        <div class="card" style="border-radius:0 0 12px 12px">
+          <div id="tab-consulta">
+            <div class="ai-box">
+              <i class="ti ti-sparkles" aria-hidden="true"></i>
+              <div class="ai-text"><strong>Sugerencia IA:</strong> Basado en diagnóstico previo de HTA, considerar revisión de presión arterial y ajuste de dosis de Enalapril. Último control hace 30 días.</div>
+            </div>
+            <div class="hc-section">
+              <div class="hc-section-title">Motivo de consulta</div>
+              <div class="hc-field"><textarea class="field-input" rows="2" placeholder="Describe el motivo de la consulta...">Control de presión arterial y evaluación de síntomas de mareos frecuentes en las mañanas.</textarea></div>
+            </div>
+            <div class="hc-section">
+              <div class="hc-section-title">Examen físico</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+                <div><div class="field-label">Presión arterial</div><input class="field-input" value="145/90 mmHg"/></div>
+                <div><div class="field-label">Frecuencia cardíaca</div><input class="field-input" value="78 lpm"/></div>
+                <div><div class="field-label">Temperatura</div><input class="field-input" value="36.5 °C"/></div>
+                <div><div class="field-label">Peso</div><input class="field-input" value="68 kg"/></div>
+                <div><div class="field-label">Talla</div><input class="field-input" value="162 cm"/></div>
+                <div><div class="field-label">Saturación O₂</div><input class="field-input" value="97%"/></div>
+              </div>
+            </div>
+            <div class="hc-section">
+              <div class="hc-section-title">Diagnóstico</div>
+              <div class="hc-field"><input class="field-input" value="I10 — Hipertensión esencial (primaria)"/></div>
+              <div class="pill-row">
+                <span class="pill selected">HTA</span><span class="pill">Mareos</span><span class="pill selected">Ajuste de dosis</span><span class="pill">Control</span>
+              </div>
+            </div>
+            <div class="hc-section" style="border-bottom:none">
+              <div class="hc-section-title">Plan de tratamiento</div>
+              <div class="hc-field"><textarea class="field-input" rows="3">1. Ajuste de Enalapril 10mg → 20mg c/12h
+2. Dieta hiposódica estricta
+3. Control en 15 días
+4. Solicitar ECG y perfil lipídico</textarea></div>
+            </div>
+          </div>
+          <div id="tab-antecedentes" style="display:none">
+            <div class="hc-section">
+              <div class="hc-section-title">Antecedentes personales</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div><div class="field-label">Enfermedades previas</div><textarea class="field-input" rows="3">Hipertensión arterial (diagnóstico 2018)
+Gastritis crónica (2020)</textarea></div>
+                <div><div class="field-label">Cirugías</div><textarea class="field-input" rows="3">Apendicectomía (2005)
+Ninguna otra</textarea></div>
+                <div><div class="field-label">Alergias</div><input class="field-input" value="Penicilina (urticaria)"/></div>
+                <div><div class="field-label">Grupo sanguíneo</div><input class="field-input" value="O+"/></div>
+              </div>
+            </div>
+            <div class="hc-section" style="border-bottom:none">
+              <div class="hc-section-title">Antecedentes familiares</div>
+              <div><div class="field-label">Enfermedades hereditarias</div><textarea class="field-input" rows="2">Padre: HTA, fallecido por ACV
+Madre: Diabetes tipo 2</textarea></div>
+            </div>
+          </div>
+          <div id="tab-evoluciones" style="display:none">
+            <div class="hc-section">
+              <div class="hc-section-title">Historial de evoluciones</div>
+              <table>
+                <thead><tr><th>Fecha</th><th>Médico</th><th>Motivo</th><th>Diagnóstico</th></tr></thead>
+                <tbody>
+                  <tr><td>23 may 2025</td><td>Dr. Vega</td><td>Control HTA</td><td>HTA no controlada</td></tr>
+                  <tr><td>23 abr 2025</td><td>Dr. Vega</td><td>Control mensual</td><td>HTA controlada</td></tr>
+                  <tr><td>10 mar 2025</td><td>Dr. Vega</td><td>Mareos</td><td>Ajuste de medicación</td></tr>
+                  <tr><td>15 feb 2025</td><td>Dr. Mendoza</td><td>Gastritis</td><td>Gastritis crónica reagudizada</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div id="tab-examenes" style="display:none">
+            <div class="hc-section" style="border-bottom:none">
+              <div class="hc-section-title">Exámenes solicitados y resultados</div>
+              <table>
+                <thead><tr><th>Examen</th><th>Fecha solicitud</th><th>Estado</th><th>Resultado</th></tr></thead>
+                <tbody>
+                  <tr><td>Perfil lipídico</td><td>23 may 2025</td><td><span class="tag tag-amber">Pendiente</span></td><td>—</td></tr>
+                  <tr><td>ECG</td><td>23 may 2025</td><td><span class="tag tag-amber">Pendiente</span></td><td>—</td></tr>
+                  <tr><td>Hemograma</td><td>23 abr 2025</td><td><span class="tag tag-green">Completado</span></td><td>Normal</td></tr>
+                  <tr><td>Creatinina</td><td>23 abr 2025</td><td><span class="tag tag-green">Completado</span></td><td>1.1 mg/dL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AGENDA -->
+      <div class="page" id="page-agenda">
+        <div class="two-col" style="align-items:start">
+          <div>
+            <div class="section-hd" style="margin-bottom:12px"><div class="section-title">Mayo 2025</div><div style="display:flex;gap:6px"><button class="btn-ghost" style="padding:5px 10px"><i class="ti ti-chevron-left" aria-hidden="true"></i></button><button class="btn-ghost" style="padding:5px 10px"><i class="ti ti-chevron-right" aria-hidden="true"></i></button></div></div>
+            <div class="card">
+              <div class="cal-grid">
+                <div class="cal-head">Lu</div><div class="cal-head">Ma</div><div class="cal-head">Mi</div><div class="cal-head">Ju</div><div class="cal-head">Vi</div><div class="cal-head">Sá</div><div class="cal-head">Do</div>
+                <div class="cal-day other">28</div><div class="cal-day other">29</div><div class="cal-day other">30</div><div class="cal-day">1</div><div class="cal-day has-apt">2</div><div class="cal-day has-apt">3</div><div class="cal-day">4</div>
+                <div class="cal-day has-apt">5</div><div class="cal-day">6</div><div class="cal-day has-apt">7</div><div class="cal-day has-apt">8</div><div class="cal-day">9</div><div class="cal-day has-apt">10</div><div class="cal-day">11</div>
+                <div class="cal-day has-apt">12</div><div class="cal-day has-apt">13</div><div class="cal-day">14</div><div class="cal-day has-apt">15</div><div class="cal-day has-apt">16</div><div class="cal-day has-apt">17</div><div class="cal-day">18</div>
+                <div class="cal-day has-apt">19</div><div class="cal-day">20</div><div class="cal-day has-apt">21</div><div class="cal-day has-apt">22</div><div class="cal-day today">23</div><div class="cal-day has-apt">24</div><div class="cal-day">25</div>
+                <div class="cal-day has-apt">26</div><div class="cal-day has-apt">27</div><div class="cal-day">28</div><div class="cal-day has-apt">29</div><div class="cal-day has-apt">30</div><div class="cal-day has-apt">31</div><div class="cal-day other">1</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="section-hd" style="margin-bottom:12px"><div class="section-title">Citas — sábado 23 mayo</div><button class="btn-primary" onclick="showNuevaCita()"><i class="ti ti-plus" aria-hidden="true"></i> Nueva cita</button></div>
+            <div class="card">
+              <div class="agenda-item"><div class="agenda-time">08:30</div><div class="dot dot-green"></div><div style="flex:1"><div class="agenda-name">María Pérez</div><div class="agenda-detail">Cardiología · Dr. Vega</div></div><span class="tag tag-green">Confirmada</span></div>
+              <div class="agenda-item"><div class="agenda-time">09:15</div><div class="dot dot-blue"></div><div style="flex:1"><div class="agenda-name">Roberto Díaz</div><div class="agenda-detail">Medicina general · Dr. Vega</div></div><span class="tag tag-blue">Nueva</span></div>
+              <div class="agenda-item"><div class="agenda-time">10:00</div><div class="dot dot-amber"></div><div style="flex:1"><div class="agenda-name">Lucía Vargas</div><div class="agenda-detail">Pediatría · Dr. Mendoza</div></div><span class="tag tag-amber">Pendiente</span></div>
+              <div class="agenda-item"><div class="agenda-time">11:30</div><div class="dot dot-green"></div><div style="flex:1"><div class="agenda-name">José López</div><div class="agenda-detail">Endocrinología · Dr. Mendoza</div></div><span class="tag tag-green">Confirmada</span></div>
+              <div class="agenda-item"><div class="agenda-time">15:00</div><div class="dot dot-red"></div><div style="flex:1"><div class="agenda-name">Ana Ríos</div><div class="agenda-detail">Ginecología · Dra. Castro</div></div><span class="tag tag-red">Urgente</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECETAS -->
+      <div class="page" id="page-recetas">
+        <div class="section-hd" style="margin-bottom:14px">
+          <div class="section-title">Recetas emitidas</div>
+          <button class="btn-primary"><i class="ti ti-plus" aria-hidden="true"></i> Nueva receta</button>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div style="padding:12px 14px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px;font-weight:500;color:var(--color-text-primary)">Recetas de hoy</div>
+            <div class="rx-item">
+              <div class="rx-icon"><i class="ti ti-pill" style="color:#534AB7;font-size:16px" aria-hidden="true"></i></div>
+              <div><div class="rx-name">Enalapril 20mg</div><div class="rx-detail">María Pérez · 1 comp c/12h · 30 días</div></div>
+              <div class="rx-right"><span class="tag tag-green">Emitida</span><div style="font-size:11px;color:var(--color-text-secondary);margin-top:3px">Dr. Vega</div></div>
+            </div>
+            <div class="rx-item">
+              <div class="rx-icon"><i class="ti ti-pill" style="color:#534AB7;font-size:16px" aria-hidden="true"></i></div>
+              <div><div class="rx-name">Metformina 850mg</div><div class="rx-detail">José López · 1 comp c/8h con alimentos</div></div>
+              <div class="rx-right"><span class="tag tag-green">Emitida</span><div style="font-size:11px;color:var(--color-text-secondary);margin-top:3px">Dr. Mendoza</div></div>
+            </div>
+            <div class="rx-item">
+              <div class="rx-icon"><i class="ti ti-pill" style="color:#534AB7;font-size:16px" aria-hidden="true"></i></div>
+              <div><div class="rx-name">Amoxicilina 500mg</div><div class="rx-detail">Lucía Vargas · 1 cap c/8h · 7 días</div></div>
+              <div class="rx-right"><span class="tag tag-amber">Pendiente</span><div style="font-size:11px;color:var(--color-text-secondary);margin-top:3px">Dr. Mendoza</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="padding:12px 14px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px;font-weight:500;color:var(--color-text-primary)">Medicamentos frecuentes</div>
+            <div class="rx-item"><div class="rx-icon" style="background:#E1F5EE"><i class="ti ti-chart-bar" style="color:#085041;font-size:15px" aria-hidden="true"></i></div><div><div class="rx-name">Enalapril 10mg/20mg</div><div class="rx-detail">Prescrito 24 veces este mes</div></div></div>
+            <div class="rx-item"><div class="rx-icon" style="background:#E1F5EE"><i class="ti ti-chart-bar" style="color:#085041;font-size:15px" aria-hidden="true"></i></div><div><div class="rx-name">Metformina 850mg</div><div class="rx-detail">Prescrito 18 veces este mes</div></div></div>
+            <div class="rx-item"><div class="rx-icon" style="background:#E1F5EE"><i class="ti ti-chart-bar" style="color:#085041;font-size:15px" aria-hidden="true"></i></div><div><div class="rx-name">Ibuprofeno 400mg</div><div class="rx-detail">Prescrito 15 veces este mes</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FACTURACIÓN -->
+      <div class="page" id="page-facturacion">
+        <div class="stats-grid" style="margin-bottom:16px">
+          <div class="stat"><div class="stat-label">Ingresos del mes</div><div class="stat-val">S/ 6,480</div><div class="stat-delta up">+11%</div></div>
+          <div class="stat"><div class="stat-label">Cobros pendientes</div><div class="stat-val" style="color:#D85A30">S/ 840</div><div class="stat-delta" style="color:#D85A30">3 pacientes</div></div>
+          <div class="stat"><div class="stat-label">Citas facturadas</div><div class="stat-val">54</div><div class="stat-delta">Este mes</div></div>
+          <div class="stat"><div class="stat-label">Ticket promedio</div><div class="stat-val">S/ 120</div><div class="stat-delta">Por consulta</div></div>
+        </div>
+        <div class="section-hd" style="margin-bottom:12px">
+          <div class="section-title">Movimientos recientes</div>
+          <button class="btn-primary"><i class="ti ti-plus" aria-hidden="true"></i> Registrar pago</button>
+        </div>
+        <div class="card">
+          <div class="pay-row"><div class="pat-av av-teal" style="width:26px;height:26px;font-size:10px">MP</div><div class="pay-name">María Pérez — Consulta cardiología</div><span class="tag tag-green">Pagado</span><div class="pay-amount">S/ 150</div><div class="pay-date">23 may 2025</div></div>
+          <div class="pay-row"><div class="pat-av av-purple" style="width:26px;height:26px;font-size:10px">JL</div><div class="pay-name">José López — Control endocrinología</div><span class="tag tag-green">Pagado</span><div class="pay-amount">S/ 120</div><div class="pay-date">21 may 2025</div></div>
+          <div class="pay-row"><div class="pat-av av-blue" style="width:26px;height:26px;font-size:10px">RD</div><div class="pay-name">Roberto Díaz — Primera consulta</div><span class="tag tag-amber">Pendiente</span><div class="pay-amount">S/ 100</div><div class="pay-date">23 may 2025</div></div>
+          <div class="pay-row"><div class="pat-av av-coral" style="width:26px;height:26px;font-size:10px">AR</div><div class="pay-name">Ana Ríos — Consulta ginecología</div><span class="tag tag-red">Pendiente</span><div class="pay-amount">S/ 140</div><div class="pay-date">20 may 2025</div></div>
+          <div class="pay-row"><div class="pat-av av-amber" style="width:26px;height:26px;font-size:10px">LV</div><div class="pay-name">Lucía Vargas — Pediatría</div><span class="tag tag-green">Pagado</span><div class="pay-amount">S/ 90</div><div class="pay-date">18 may 2025</div></div>
+          <div class="pay-row"><div class="pat-av av-teal" style="width:26px;height:26px;font-size:10px">CM</div><div class="pay-name">Carlos Mamani — Traumatología</div><span class="tag tag-red">Vencido</span><div class="pay-amount">S/ 130</div><div class="pay-date">15 may 2025</div></div>
+        </div>
+      </div>
+
+      <!-- USUARIOS -->
+      <div class="page" id="page-usuarios">
+        <div class="section-hd" style="margin-bottom:14px">
+          <div class="section-title">Usuarios del sistema</div>
+          <button class="btn-primary"><i class="ti ti-user-plus" aria-hidden="true"></i> Nuevo usuario</button>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Usuario</th><th>Rol</th><th>Especialidad</th><th>Email</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="pat-av av-teal">DM</div>Dr. Mendoza</div></td><td><span class="tag tag-purple">Administrador</span></td><td>Medicina general</td><td style="color:var(--color-text-secondary)">mendoza@santamaria.pe</td><td><span class="tag tag-green">Activo</span></td><td><button class="btn-ghost" style="padding:4px 10px;font-size:12px"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="pat-av av-blue">DV</div>Dr. Vega</div></td><td><span class="tag tag-blue">Médico</span></td><td>Cardiología</td><td style="color:var(--color-text-secondary)">vega@santamaria.pe</td><td><span class="tag tag-green">Activo</span></td><td><button class="btn-ghost" style="padding:4px 10px;font-size:12px"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="pat-av av-pink">DC</div>Dra. Castro</div></td><td><span class="tag tag-blue">Médico</span></td><td>Ginecología</td><td style="color:var(--color-text-secondary)">castro@santamaria.pe</td><td><span class="tag tag-green">Activo</span></td><td><button class="btn-ghost" style="padding:4px 10px;font-size:12px"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="pat-av av-amber">SR</div>Sandra Ruiz</div></td><td><span class="tag tag-gray">Recepción</span></td><td>—</td><td style="color:var(--color-text-secondary)">sruiz@santamaria.pe</td><td><span class="tag tag-green">Activo</span></td><td><button class="btn-ghost" style="padding:4px 10px;font-size:12px"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="section-hd" style="margin-bottom:12px;margin-top:4px"><div class="section-title">Permisos por rol</div></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+          <div class="card" style="margin-bottom:0"><div style="padding:12px 14px;border-bottom:0.5px solid var(--color-border-tertiary)"><span class="tag tag-purple">Administrador</span></div><div style="padding:12px 14px;font-size:12px;color:var(--color-text-secondary);line-height:1.8"><i class="ti ti-check" style="color:#1D9E75;font-size:13px" aria-hidden="true"></i> Ver todos los pacientes<br><i class="ti ti-check" style="color:#1D9E75;font-size:13px" aria-hidden="true"></i> Editar historias clínicas<br><i class="ti ti-check" style="color:#1D9E75;font-size:13px" aria-hidden="true"></i> Gestionar agenda<br><i class="ti ti-check" style="color:#1D9E75;font-size:13px" aria-hidden="true"></i> Facturación completa<br><i class="ti ti-check" style="color:#1D9E75;font-size:13px" aria-hidden="true"></i> Crear usuarios<br><i class="ti ti-check" style="color:#1D9E75;font-size:13px" aria-hidden="true"></i> Ver reportes</div></div>
+          <div class="card" style="margin-bottom:0"><div style="padding:12px 14px;border-bottom:0.5px solid var(--color-border-tertiary)"><span class="tag tag-blue">Médico</span></div><div style="padding:12px 14px;font-size:12px;color:var(--color-text-secondary);line-height:1.8"><i class="ti ti-check" style="color:#1D9E75;font-size:13px" aria-hidden="true"></i> Ver sus pacientes<br><i class="ti ti-check" style="color:#1D9E75;font-size:13px" aria-hidden="true"></i> Editar historias clínicas<br><i class="ti ti-check" style="color:#1D9E75;font-size:13px" aria-hidden="true"></i> Ver su agenda<br><i class="ti ti-check" style="color:#1D9E75;font-size:13px" aria-hidden="true"></i> Emitir recetas<br><i class="ti ti-x" style="color:#E24B4A;font-size:13px" aria-hidden="true"></i> Facturación<br><i class="ti ti-x" style="color:#E24B4A;font-size:13px" aria-hidden="true"></i> Crear usuarios</div></div>
+          <div class="card" style="margin-bottom:0"><div style="padding:12px 14px;border-bottom:0.5px solid var(--color-border-tertiary)"><span class="tag tag-gray">Recepción</span></div><div style="padding:12px 14px;font-size:12px;color:var(--color-text-secondary);line-height:1.8"><i class="ti ti-check" style="color:#1D9E75;font-size:13px" aria-hidden="true"></i> Ver lista de pacientes<br><i class="ti ti-x" style="color:#E24B4A;font-size:13px" aria-hidden="true"></i> Editar historias clínicas<br><i class="ti ti-check" style="color:#1D9E75;font-size:13px" aria-hidden="true"></i> Gestionar agenda completa<br><i class="ti ti-x" style="color:#E24B4A;font-size:13px" aria-hidden="true"></i> Recetas<br><i class="ti ti-check" style="color:#1D9E75;font-size:13px" aria-hidden="true"></i> Registrar pagos<br><i class="ti ti-x" style="color:#E24B4A;font-size:13px" aria-hidden="true"></i> Crear usuarios</div></div>
+        </div>
+      </div>
+
+      <!-- REPORTES -->
+      <div class="page" id="page-reportes">
+        <div class="stats-grid" style="margin-bottom:16px">
+          <div class="stat"><div class="stat-label">Consultas este mes</div><div class="stat-val">54</div><div class="stat-delta up">+9 vs anterior</div></div>
+          <div class="stat"><div class="stat-label">Especialidad más activa</div><div class="stat-val" style="font-size:16px">Medicina general</div><div class="stat-delta">18 consultas</div></div>
+          <div class="stat"><div class="stat-label">Recetas emitidas</div><div class="stat-val">38</div><div class="stat-delta">Este mes</div></div>
+          <div class="stat"><div class="stat-label">Tasa de retorno</div><div class="stat-val">72%</div><div class="stat-delta up">Pacientes que vuelven</div></div>
+        </div>
+        <div class="two-col">
+          <div class="card"><div style="padding:12px 14px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px;font-weight:500">Consultas por especialidad</div>
+            <div style="padding:14px">
+              <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px"><span>Medicina general</span><span>18</span></div><div style="background:var(--color-background-secondary);border-radius:4px;height:6px"><div style="background:#1D9E75;width:100%;height:6px;border-radius:4px"></div></div></div>
+              <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px"><span>Cardiología</span><span>12</span></div><div style="background:var(--color-background-secondary);border-radius:4px;height:6px"><div style="background:#378ADD;width:66%;height:6px;border-radius:4px"></div></div></div>
+              <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px"><span>Ginecología</span><span>9</span></div><div style="background:var(--color-background-secondary);border-radius:4px;height:6px"><div style="background:#D4537E;width:50%;height:6px;border-radius:4px"></div></div></div>
+              <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px"><span>Pediatría</span><span>8</span></div><div style="background:var(--color-background-secondary);border-radius:4px;height:6px"><div style="background:#EF9F27;width:44%;height:6px;border-radius:4px"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px"><span>Endocrinología</span><span>7</span></div><div style="background:var(--color-background-secondary);border-radius:4px;height:6px"><div style="background:#7F77DD;width:39%;height:6px;border-radius:4px"></div></div></div>
+            </div>
+          </div>
+          <div class="card"><div style="padding:12px 14px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px;font-weight:500">Diagnósticos más frecuentes</div>
+            <table><thead><tr><th>#</th><th>Diagnóstico</th><th>Casos</th></tr></thead><tbody>
+              <tr><td style="color:var(--color-text-secondary)">1</td><td>Hipertensión arterial</td><td><span class="tag tag-green">14</span></td></tr>
+              <tr><td style="color:var(--color-text-secondary)">2</td><td>Diabetes tipo 2</td><td><span class="tag tag-blue">9</span></td></tr>
+              <tr><td style="color:var(--color-text-secondary)">3</td><td>Gastritis crónica</td><td><span class="tag tag-amber">7</span></td></tr>
+              <tr><td style="color:var(--color-text-secondary)">4</td><td>Lumbalgia</td><td><span class="tag tag-gray">6</span></td></tr>
+              <tr><td style="color:var(--color-text-secondary)">5</td><td>Anemia ferropénica</td><td><span class="tag tag-red">5</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODALES -->
+<div id="modal-nuevo-paciente" style="display:none">
+  <div class="modal-overlay">
+    <div class="modal">
+      <div class="modal-head"><div class="modal-title"><i class="ti ti-user-plus" style="margin-right:6px;color:#1D9E75" aria-hidden="true"></i> Nuevo paciente</div><button class="modal-close" onclick="closeModal('modal-nuevo-paciente')"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+      <div class="form-grid">
+        <div><div class="field-label">Nombres *</div><input class="field-input" placeholder="Ej. María"/></div>
+        <div><div class="field-label">Apellidos *</div><input class="field-input" placeholder="Ej. Pérez García"/></div>
+        <div><div class="field-label">DNI *</div><input class="field-input" placeholder="8 dígitos"/></div>
+        <div><div class="field-label">Fecha de nacimiento</div><input class="field-input" type="date"/></div>
+        <div><div class="field-label">Teléfono</div><input class="field-input" placeholder="9XX XXX XXX"/></div>
+        <div><div class="field-label">Especialidad</div><select class="field-input"><option>Medicina general</option><option>Cardiología</option><option>Ginecología</option><option>Pediatría</option><option>Endocrinología</option><option>Traumatología</option></select></div>
+        <div><div class="field-label">Médico asignado</div><select class="field-input"><option>Dr. Mendoza</option><option>Dr. Vega</option><option>Dra. Castro</option><option>Dr. Quispe</option></select></div>
+        <div><div class="field-label">Grupo sanguíneo</div><select class="field-input"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+        <div class="form-full"><div class="field-label">Correo electrónico</div><input class="field-input" placeholder="paciente@email.com"/></div>
+        <div class="form-full"><div class="field-label">Alergias conocidas</div><input class="field-input" placeholder="Ej. Penicilina, AINES..."/></div>
+      </div>
+      <div class="modal-foot"><button class="btn-ghost" onclick="closeModal('modal-nuevo-paciente')">Cancelar</button><button class="btn-primary"><i class="ti ti-device-floppy" aria-hidden="true"></i> Guardar paciente</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-nueva-cita" style="display:none">
+  <div class="modal-overlay">
+    <div class="modal">
+      <div class="modal-head"><div class="modal-title"><i class="ti ti-calendar-plus" style="margin-right:6px;color:#1D9E75" aria-hidden="true"></i> Nueva cita</div><button class="modal-close" onclick="closeModal('modal-nueva-cita')"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+      <div class="form-grid">
+        <div class="form-full"><div class="field-label">Paciente *</div><input class="field-input" placeholder="Buscar por nombre o DNI..."/></div>
+        <div><div class="field-label">Fecha *</div><input class="field-input" type="date"/></div>
+        <div><div class="field-label">Hora *</div><input class="field-input" type="time" value="09:00"/></div>
+        <div><div class="field-label">Especialidad</div><select class="field-input"><option>Medicina general</option><option>Cardiología</option><option>Ginecología</option><option>Pediatría</option><option>Endocrinología</option></select></div>
+        <div><div class="field-label">Médico</div><select class="field-input"><option>Dr. Mendoza</option><option>Dr. Vega</option><option>Dra. Castro</option></select></div>
+        <div class="form-full"><div class="field-label">Tipo de consulta</div><select class="field-input"><option>Primera consulta</option><option>Control / Seguimiento</option><option>Urgencia</option><option>Resultado de exámenes</option></select></div>
+        <div class="form-full"><div class="field-label">Notas adicionales</div><textarea class="field-input" rows="2" placeholder="Motivo de consulta, indicaciones especiales..."></textarea></div>
+      </div>
+      <div class="modal-foot"><button class="btn-ghost" onclick="closeModal('modal-nueva-cita')">Cancelar</button><button class="btn-primary"><i class="ti ti-calendar-check" aria-hidden="true"></i> Confirmar cita</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const pages={'dashboard':'Dashboard','pacientes':'Pacientes','historia':'Historia clínica — María Pérez','agenda':'Agenda','recetas':'Recetas','facturacion':'Facturación','usuarios':'Usuarios y roles','reportes':'Reportes'};
+const roleConfig={'admin':{name:'Dr. Mendoza',role:'Administrador',av:'DM',nav:['dashboard','pacientes','historia','agenda','recetas','facturacion','usuarios','reportes']},'medico':{name:'Dr. Vega',role:'Médico',av:'DV',nav:['dashboard','pacientes','historia','agenda','recetas']},'recepcion':{name:'Sandra Ruiz',role:'Recepción',av:'SR',nav:['dashboard','pacientes','agenda','facturacion']}};
+
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');
+  document.getElementById('topbar-title').textContent=pages[id]||id;
+  closeModal('modal-nuevo-paciente');closeModal('modal-nueva-cita');
+}
+
+function setRole(role,btn){
+  document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cfg=roleConfig[role];
+  document.getElementById('user-av').textContent=cfg.av;
+  document.getElementById('user-name').textContent=cfg.name;
+  document.getElementById('user-role-lbl').textContent=cfg.role;
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    const txt=n.textContent.trim().split('\n')[0].trim();
+    const map={'Dashboard':'dashboard','Pacientes':'pacientes','Historia clínica':'historia','Agenda':'agenda','Recetas':'recetas','Facturación':'facturacion','Usuarios y roles':'usuarios','Reportes':'reportes'};
+    const key=Object.keys(map).find(k=>txt.startsWith(k));
+    if(key)n.style.display=cfg.nav.includes(map[key])?'flex':'none';
+  });
+}
+
+function switchTab(el,tabId){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('#page-historia [id^="tab-"]').forEach(t=>t.style.display='none');
+  document.getElementById(tabId).style.display='block';
+}
+
+function showNuevoPaciente(){document.getElementById('modal-nuevo-paciente').style.display='block'}
+function showNuevaCita(){document.getElementById('modal-nueva-cita').style.display='block'}
+function closeModal(id){document.getElementById(id).style.display='none'}
+
+function saveHC(){
+  const btn=document.getElementById('save-hc-btn');
+  btn.innerHTML='<i class="ti ti-loader" aria-hidden="true"></i> Guardando...';
+  btn.style.background='#0F6E56';
+  setTimeout(()=>{btn.innerHTML='<i class="ti ti-check" aria-hidden="true"></i> Guardado en Drive';},1400);
+  setTimeout(()=>{btn.innerHTML='<i class="ti ti-device-floppy" aria-hidden="true"></i> Guardar en Drive';btn.style.background='';},3500);
+}
+</script>
